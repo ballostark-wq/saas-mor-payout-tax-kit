@@ -23,3 +23,9 @@ node bin/mor-calc.mjs 29 50
 2. **[InvoiceSpec Edge API](https://invoicespec-edge.pages.dev)** — Stateless EU EN 16931, Peppol v3.1.0 & German XRechnung 3.0.2 JSON-to-UBL 2.1 Edge API (`$9/mo`).
 3. **[CleanTable Pro](https://cleantable-pro.pages.dev)** — Export complex `rowspan`/`colspan` merged HTML financial tables into clean UTF-8 BOM Excel CSV & Notion Markdown ([Chrome Web Store](https://chromewebstore.google.com/detail/cleantable-pro-table-to-c/pnlnbomogjpbdnmbejikleglnnciijjo)).
 4. **[SafeShare Mask Pro](https://safeshare-mask-pro.pages.dev)** — Local screen-share PII redactor, irreversible blackbox & realistic demo dummy value replacer ([Chrome Web Store](https://chromewebstore.google.com/detail/safeshare-mask-pro-screen/lmkcnabfnndliggmndhlfkhfainokada)).
+
+## Interactive Reverse-Price Calculator & Multi-CSV Reconciler
+
+- Live Web Studio (100% Client-Side): https://mor-payout-pro.pages.dev
+- Polar vs Lemon Squeezy (Mar 2027 Sunset) vs Paddle Benchmark: https://mor-payout-pro.pages.dev/polar-vs-lemonsqueezy-vs-paddle.html
+- Gumroad Effective Fee Calculator (10%+$0.50 + Processing): https://mor-payout-pro.pages.dev/gumroad-fee-calculator.html
