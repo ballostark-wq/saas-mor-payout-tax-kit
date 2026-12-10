@@ -1,21 +1,25 @@
 {
   "name": "saas-mor-payout-tax-kit",
-  "version": "1.0.0",
-  "description": "2026-2027 Merchant of Record (Polar.sh vs Paddle vs Lemon Squeezy vs Gumroad vs Stripe) Net Payout & Reverse-Pricing CLI + Local Multi-CSV Tax Normalizer.",
+  "version": "2.0.0",
+  "description": "100% offline, zero-dependency MIT CLI & library (Python 3 + Node.js) for SaaS Merchant of Record (Polar, Paddle, Lemon Squeezy, Gumroad, Stripe Tax) net payout solving, local CSV tax reconciliation & Standard Webhooks verification.",
   "type": "module",
   "bin": {
     "mor-calc": "./bin/mor-calc.mjs"
+  },
+  "scripts": {
+    "test": "node bin/mor-calc.mjs --selftest"
   },
   "keywords": [
     "merchant-of-record",
     "polar-sh",
     "lemon-squeezy",
     "paddle",
-    "gumroad-fees",
+    "gumroad",
     "stripe-tax",
-    "saas-pricing",
-    "indie-hackers"
+    "saas-tax",
+    "csv-reconciliation",
+    "standard-webhooks"
   ],
-  "homepage": "https://mor-payout-pro.pages.dev",
+  "homepage": "https://github.com/ballostark-wq/saas-mor-payout-tax-kit",
   "license": "MIT"
 }

@@ -1,0 +1,6 @@
+order_id,platform,status,currency,amount_cents,tax_amount_cents,fee_cents,net_cents,customer
+ORD-2026-101,Polar.sh,paid,USD,2900,551,156,2744,Berlin Dev GmbH
+ORD-2026-102,Paddle,paid,USD,2900,580,195,2705,Antwerp SaaS BV
+ORD-2026-103,Lemon Squeezy,refund,USD,-2900,0,195,-3095,Refunded Trial User
+ORD-2026-104,Stripe,paid,KRW,45000,4500,1650,43350,Seoul Indie Lab
+ORD-2026-105,Gumroad,paid,USD,2900,0,454,2446,Solo Creator LLC

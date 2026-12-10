@@ -1,31 +1,60 @@
-# 2026–2027 Merchant of Record (MoR) Payout, Fee & SaaS Tax Reconciliation Kit (`n8n` + CLI)
+# SaaS Merchant of Record (MoR) Payout, Reverse-Pricing & Offline Tax CSV Toolkit
 
-Exact net take-home CLI, **import-ready `n8n` month-end reconciliation workflow**, and accounting troubleshooting guide for SaaS founders comparing **Polar.sh**, **Paddle**, **Lemon Squeezy** (sunsetting Mar 31, 2027), **Gumroad**, and **Stripe Billing + Stripe Tax**.
+**100% Free & Offline Open-Source CLI + Library (`MIT License` · `No API Key Required` · `Zero Telemetry` · `Zero External Dependencies`)**
 
-- **Interactive Fee Simulator & Multi-CSV Tax Reconciler**: [https://mor-payout-pro.pages.dev](https://mor-payout-pro.pages.dev)
-- **Unlock Unlimited Multi-CSV Reconciliation & Zero-VAT Export (`$15` Lifetime)**: [Buy via Polar.sh (`$15` One-Time)](https://buy.polar.sh/polar_cl_EAOb2lVraLTWw70NvVXmFiiQd2IaBOtQo82jg26ioVd)
+Local standard-library CLI and accounting reconciliation toolkit for SaaS founders comparing **Polar.sh**, **Paddle**, **Lemon Squeezy**, **Gumroad**, and **Stripe Billing + Stripe Tax** — implemented in **both Python 3 (`mor_toolkit.py`) and Node.js (`bin/mor-calc.mjs`)**.
 
-## Ready-to-Import `n8n` Month-End Workflow & Tax Guide
+Runs **100% locally offline** with zero API keys, zero npm/pip dependencies, and zero server uploads.
 
-1. **[`integrations/n8n-monthly-mor-payout-tax-reconciler.json`](integrations/n8n-monthly-mor-payout-tax-reconciler.json)** — Import directly into `n8n` (`Workflows -> Import from File`). Automates monthly Polar.sh + Stripe payout reconciliation with **KRW/JPY zero-decimal 100x protection**, **negative refund & `$15` chargeback fee accounting**, **MoR Zero-VAT vs. Seller-Direct VAT separation**, and UTF-8 BOM Excel CSV attachment generation (includes pinned test dataset!).
-2. **[`docs/TROUBLESHOOTING-MOR-PAYOUT-CSV-TAX.md`](docs/TROUBLESHOOTING-MOR-PAYOUT-CSV-TAX.md)** — Fixes for the 7 production CSV traps (`KRW`/`JPY` `_cents` 100x errors, negative refund gross inflation, dispute fee drift, Korean Export Zero-Rate VAT `영세율`, EU semicolon CSVs, and CSV Formula Injection).
-
-## Run the Net Payout Benchmark Locally
+## 3-Second Offline Quickstart
 
 ```bash
 git clone https://github.com/ballostark-wq/saas-mor-payout-tax-kit.git
 cd saas-mor-payout-tax-kit
+
+# 1) Run built-in offline unit tests (Python 3 & Node.js)
+python3 mor_toolkit.py --selftest
+node bin/mor-calc.mjs --selftest
+
+# 2) Compare net take-home & effective fee drag across all 5 billing stacks
+python3 mor_toolkit.py compare --price 29 --sales 50 --vat 19
 node bin/mor-calc.mjs 29 50
+
+# 3) Reverse-solve exact list price needed to net $25.00/order after platform + FX fees
+python3 mor_toolkit.py reverse --target-net 25.00 --sales 50
+
+# 4) Reconcile local multi-provider payout CSVs offline (KRW/JPY 100x guard + MoR vs Seller VAT split)
+python3 mor_toolkit.py reconcile fixtures/sample-payout-orders.csv -o /tmp/reconciled-utf8bom.csv
 ```
 
-## Full Local-First B2B & Indie Founder Utility Suite
-1. **[MoR Payout & Migration CFO Studio](https://mor-payout-pro.pages.dev)** — Merge Polar, Lemon Squeezy, Paddle, Gumroad, and Stripe payout CSVs 100% in your browser into an accountant-ready ledger (`$15` Lifetime).
-2. **[InvoiceSpec Edge API](https://invoicespec-edge.pages.dev)** — Stateless EU EN 16931, Peppol v3.1.0 & German XRechnung 3.0.2 JSON-to-UBL 2.1 Edge API (`$9/mo`).
-3. **[CleanTable Pro](https://cleantable-pro.pages.dev)** — Export complex `rowspan`/`colspan` merged HTML financial tables into clean UTF-8 BOM Excel CSV & Notion Markdown ([Chrome Web Store](https://chromewebstore.google.com/detail/cleantable-pro-table-to-c/pnlnbomogjpbdnmbejikleglnnciijjo)).
-4. **[SafeShare Mask Pro](https://safeshare-mask-pro.pages.dev)** — Local screen-share PII redactor, irreversible blackbox & realistic demo dummy value replacer ([Chrome Web Store](https://chromewebstore.google.com/detail/safeshare-mask-pro-screen/lmkcnabfnndliggmndhlfkhfainokada)).
+## What Runs 100% Locally Offline (MIT Open-Source Core)
 
-## Interactive Reverse-Price Calculator & Multi-CSV Reconciler
+1. **5-Provider Net Payout & Fee Drag Calculator (`compare`)**:
+   - Models base platform fee, international card surcharge, cross-border payout FX spread, fixed wire/payout drag, and fee-on-VAT sensitivity across **Polar.sh**, **Paddle**, **Lemon Squeezy**, **Stripe + Stripe Tax**, and **Gumroad**.
+2. **Target Take-Home Reverse Price Solver (`reverse`)**:
+   - Solves the exact list price required per provider to hit a target net payout per order.
+3. **Offline Payout CSV Normalizer & Tax Reconciler (`reconcile`)**:
+   - Auto-detects standard `,` vs. European `;` CSV delimiters.
+   - Protects zero-decimal currencies (`KRW`, `JPY`, `VND`, `CLP`) against `100x` `_cents` scaling bugs.
+   - Separates **MoR platform-remitted VAT** (0% export documentation for non-US/EU founders) from **Stripe seller-direct VAT liabilities**.
+   - Prevents negative refund rows from inflating gross sales, accounts for unrefunded processor/chargeback fees, neutralizes `=CMD` CSV formula injection, and exports Excel-ready UTF-8 BOM ledgers.
+4. **Offline Standard Webhooks Verifier (`verify-webhook` & [`snippets/stateless_webhook_and_license.md`](snippets/stateless_webhook_and_license.md))**:
+   - Verifies `Polar.sh` / Standard Webhooks (`HMAC-SHA256` `webhook-id.webhook-timestamp.body`) signatures locally without network calls.
 
-- Live Web Studio (100% Client-Side): https://mor-payout-pro.pages.dev
-- Polar vs Lemon Squeezy (Mar 2027 Sunset) vs Paddle Benchmark: https://mor-payout-pro.pages.dev/polar-vs-lemonsqueezy-vs-paddle.html
-- Gumroad Effective Fee Calculator (10%+$0.50 + Processing): https://mor-payout-pro.pages.dev/gumroad-fee-calculator.html
+## Repository Structure
+
+- `mor_toolkit.py` — Standalone Python 3 stdlib CLI & library (`--selftest`, `compare`, `reverse`, `reconcile`, `verify-webhook`).
+- `bin/mor-calc.mjs` — Standalone Node.js ESM stdlib CLI (`--selftest`, benchmark, `reverse`, `reconcile`).
+- `fixtures/sample-payout-orders.csv` — Multi-currency (`USD` + `KRW`) + refund test dataset.
+- `snippets/stateless_webhook_and_license.md` — Zero-dependency Cloudflare Workers & Python Standard Webhooks verification snippets.
+- `docs/TROUBLESHOOTING-MOR-PAYOUT-CSV-TAX.md` — Accounting & engineering guide for the 7 production CSV payout traps.
+- `integrations/n8n-monthly-mor-payout-tax-reconciler.json` — Import-ready `n8n` monthly workflow template.
+
+## Open-Core Scope & Optional Browser CFO Visual Studio
+
+- **Always Free & Local (`MIT` Open-Source)**: All CLI calculators, reverse-pricing solvers, single/scripted local CSV reconciliation, webhook verification, and `n8n` templates run offline for free with no API key.
+- **Optional Browser Visual Simulator & Multi-File CFO Ledger ([MoR Payout & CFO Studio](https://mor-payout-pro.pages.dev))**: Interactive client-side visual cohort charts, Lemon Squeezy migration margin simulator, and multi-file drag-and-drop accountant journal export in the browser (`$15` one-time license for unlimited multi-file batches).
+
+## License
+
+Released under the [MIT License](LICENSE).

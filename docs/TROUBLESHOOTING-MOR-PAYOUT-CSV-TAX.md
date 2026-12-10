@@ -2,8 +2,7 @@
 
 Practical accounting & engineering fixes for the 7 hidden CSV traps that break month-end SaaS bookkeeping across **Polar.sh**, **Paddle**, **Lemon Squeezy**, **Gumroad**, and **Stripe Direct**.
 
-- **1-Click Local Multi-CSV Reconciler & Fee Simulator (Zero Upload)**: [https://mor-payout-pro.pages.dev](https://mor-payout-pro.pages.dev)
-- **Unlock Unlimited Rows & Korean Zero-Rate VAT Ledger Export (`$15` Lifetime)**: [Buy on Polar.sh (`$15` One-Time)](https://buy.polar.sh/polar_cl_EAOb2lVraLTWw70NvVXmFiiQd2IaBOtQo82jg26ioVd)
+- **100% Offline CLI Reconciler**: `python3 mor_toolkit.py reconcile fixtures/sample-payout-orders.csv -o reconciled.csv`
 
 ## 7 Production Payout Traps & How to Fix Them
 
