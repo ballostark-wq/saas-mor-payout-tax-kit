@@ -1,7 +1,7 @@
 {
   "name": "saas-mor-payout-tax-kit",
-  "version": "2.0.0",
-  "description": "100% offline, zero-dependency MIT CLI & library (Python 3 + Node.js) for SaaS Merchant of Record (Polar, Paddle, Lemon Squeezy, Gumroad, Stripe Tax) net payout solving, local CSV tax reconciliation & Standard Webhooks verification.",
+  "version": "2.1.0",
+  "description": "Zero-dependency offline SaaS Merchant of Record (Polar, Paddle, Lemon Squeezy, Gumroad, Stripe) net payout simulator, reverse-pricing solver & CSV tax reconciler.",
   "type": "module",
   "bin": {
     "mor-calc": "./bin/mor-calc.mjs"
@@ -11,15 +11,23 @@
   },
   "keywords": [
     "merchant-of-record",
-    "polar-sh",
-    "lemon-squeezy",
+    "polar",
     "paddle",
+    "lemonsqueezy",
     "gumroad",
     "stripe-tax",
-    "saas-tax",
-    "csv-reconciliation",
-    "standard-webhooks"
+    "saas-metrics",
+    "vat-reconciliation",
+    "cfo",
+    "cli"
   ],
-  "homepage": "https://github.com/ballostark-wq/saas-mor-payout-tax-kit",
-  "license": "MIT"
+  "homepage": "https://github.com/ballostark-wq/saas-mor-payout-tax-kit#readme",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ballostark-wq/saas-mor-payout-tax-kit.git"
+  }
 }

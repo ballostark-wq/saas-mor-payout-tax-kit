@@ -6,6 +6,23 @@ Local standard-library CLI and accounting reconciliation toolkit for SaaS founde
 
 Runs **100% locally offline** with zero API keys, zero npm/pip dependencies, and zero server uploads.
 
+
+## Instant Zero-Install Execution (`npx` · `uvx` · `pip` — Zero Dependencies)
+
+Run directly from GitHub without cloning or installing any third-party packages:
+
+```bash
+# Node.js 18+ (Zero-install one-liner via npx)
+npx --yes github:ballostark-wq/saas-mor-payout-tax-kit --selftest
+
+# Python 3.9+ (Install CLI globally via pipx / uv / pip directly from Git)
+pip install git+https://github.com/ballostark-wq/saas-mor-payout-tax-kit.git
+mor-calc --selftest
+```
+
+> **Need a Zero-Install Browser GUI, Chrome Extension, or Hosted REST API for Non-CLI Teammates?**
+> Companion Pro Edition: **[https://mor-payout-pro.pages.dev](https://mor-payout-pro.pages.dev)** — *100% Browser GUI Multi-Platform CSV Merger (50,000+ rows) & Printable CPA / Zero-Rated VAT Tax Reconciliation Certificates ($15 Lifetime)*. (This CLI repository itself remains 100% free, offline, and MIT-licensed forever.)
+
 ## 3-Second Offline Quickstart
 
 ```bash

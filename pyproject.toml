@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saas-mor-payout-tax-kit"
+version = "2.1.0"
+description = "Zero-dependency offline SaaS Merchant of Record (Polar, Paddle, Lemon Squeezy, Gumroad, Stripe) net payout simulator, reverse-pricing solver & CSV tax reconciler."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "BalloStark Labs"}]
+keywords = ["merchant-of-record", "polar", "paddle", "lemonsqueezy", "gumroad", "stripe-tax", "saas-metrics", "vat-reconciliation", "cfo", "cli"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ballostark-wq/saas-mor-payout-tax-kit"
+"Browser Studio & Team Edition" = "https://mor-payout-pro.pages.dev"
+
+[project.scripts]
+mor-calc = "mor_toolkit:main"
+
+[tool.setuptools]
+py-modules = ["mor_toolkit"]
