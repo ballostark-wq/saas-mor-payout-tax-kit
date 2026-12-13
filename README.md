@@ -72,6 +72,17 @@ python3 mor_toolkit.py reconcile fixtures/sample-payout-orders.csv -o /tmp/recon
 - **Always Free & Local (`MIT` Open-Source)**: All CLI calculators, reverse-pricing solvers, single/scripted local CSV reconciliation, webhook verification, and `n8n` templates run offline for free with no API key.
 - **Optional Browser Visual Simulator & Multi-File CFO Ledger ([MoR Payout & CFO Studio](https://mor-payout-pro.pages.dev))**: Interactive client-side visual cohort charts, Lemon Squeezy migration margin simulator, and multi-file drag-and-drop accountant journal export in the browser (`$15` one-time license for unlimited multi-file batches).
 
+## Remote MCP Server (Streamable HTTP · Claude Code / Cursor / Official MCP Registry)
+
+Registry ID: **`io.github.ballostark-wq/mor-payout-tax-mcp`** (`https://mor-payout-pro.pages.dev/mcp`)
+
+Connect any MCP client directly over stateless Streamable HTTP (`compare_mor_net_payout` + `reconcile_payout_csv_batch`, `0` bytes retained):
+
+```bash
+# Claude Code 1-line remote MCP setup
+claude mcp add --transport http mor-payout-tax-mcp https://mor-payout-pro.pages.dev/mcp
+```
+
 ## License
 
 Released under the [MIT License](LICENSE).

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mor-payout-tax-mcp": {
+      "type": "http",
+      "url": "https://mor-payout-pro.pages.dev/mcp"
+    }
+  }
+}

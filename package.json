@@ -1,6 +1,6 @@
 {
   "name": "saas-mor-payout-tax-kit",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Zero-dependency offline SaaS Merchant of Record (Polar, Paddle, Lemon Squeezy, Gumroad, Stripe) net payout simulator, reverse-pricing solver & CSV tax reconciler.",
   "type": "module",
   "bin": {
