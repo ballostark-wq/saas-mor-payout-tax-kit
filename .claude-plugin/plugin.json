@@ -1,7 +1,7 @@
 {
   "name": "mor-payout-tax-mcp",
   "displayName": "SaaS Merchant of Record Net Payout & Tax Reconciler",
-  "version": "2.2.0",
+  "version": "2.3.1",
   "description": "Compare Stripe Tax, Polar.sh, Paddle & Lemon Squeezy net payouts, FX/VAT drag, and reconcile CSVs.",
   "author": {
     "name": "Seok Hoon Hong (BalloStark)",
